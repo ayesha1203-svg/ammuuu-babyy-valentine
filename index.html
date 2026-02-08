@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ff4e8a,#ff1744,#7b1fa2);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+}
+
+.container{text-align:center;padding:20px}
+
+h1{
+  font-size:2.3rem;
+  font-weight:800;
+  text-shadow:0 0 25px #fff;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+
+.buttons{
+  margin-top:40px;
+  position:relative;
+  height:180px;
+}
+
+button{
+  padding:16px 38px;
+  font-size:1.2rem;
+  border:none;
+  border-radius:40px;
+  cursor:pointer;
+}
+
+#yes{
+  background:linear-gradient(45deg,#ff1744,#ff80ab);
+  color:white;
+  box-shadow:0 0 25px #ff80ab;
+}
+
+#no{
+  background:linear-gradient(45deg,#444,#000);
+  color:white;
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  animation:float 1.5s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%{transform:translate(-50%,0)}
+  50%{transform:translate(-50%,-30px)}
+  100%{transform:translate(-50%,0)}
+}
+
+.celebration{
+  display:none;
+  text-align:center;
+}
+
+.celebration h2{
+  font-size:2.6rem;
+  margin-bottom:20px;
+  animation:zoom 1.4s infinite;
+}
+
+@keyframes zoom{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.2)}
+  100%{transform:scale(1)}
+}
+
+.party{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.party img{
+  width:160px;
+  border-radius:18px;
+}
+
+.hearts,.fireworks{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+
+.heart{
+  position:absolute;
+  font-size:26px;
+  animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-10%);opacity:1}
+  100%{transform:translateY(110vh);opacity:0}
+}
+
+.firework{
+  position:absolute;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:gold;
+  animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+  0%{transform:scale(1);opacity:1}
+  100%{transform:scale(25);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="proposal">
+  <h1>AMMUUU BABYY, WILL YOU BE MY VALENTINE? 💘</h1>
+
+  <div class="buttons">
+    <button id="yes">YES 💖</button>
+    <button id="no">NO 🙃</button>
+  </div>
+</div>
+
+<div class="celebration" id="celebration">
+  <h2>I KNEW YOU LOVE ME, AMMUU BABYY 💞🥹</h2>
+
+  <!-- BAND / MUSIC PEOPLE -->
+  <div class="party">
+    <img src="https://media.giphy.com/media/xUPGcguWZHRC2HyBRS/giphy.gif">
+    <img src="https://media.giphy.com/media/l0MYGb1LuZ3n7dRnO/giphy.gif">
+    <img src="https://media.giphy.com/media/3o7aD2saalBwwftBIY/giphy.gif">
+  </div>
+</div>
+
+<div class="hearts" id="hearts"></div>
+<div class="fireworks" id="fireworks"></div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<script>
+const noBtn=document.getElementById("no");
+const yesBtn=document.getElementById("yes");
+const proposal=document.getElementById("proposal");
+const celebration=document.getElementById("celebration");
+const hearts=document.getElementById("hearts");
+const fireworks=document.getElementById("fireworks");
+const music=document.getElementById("music");
+
+/* NO BUTTON ESCAPE */
+function escapeNo(){
+  const x=Math.random()*(window.innerWidth-120);
+  const y=Math.random()*(window.innerHeight-80);
+  noBtn.style.left=x+"px";
+  noBtn.style.top=y+"px";
+}
+noBtn.addEventListener("mouseenter",escapeNo);
+noBtn.addEventListener("touchstart",escapeNo);
+noBtn.addEventListener("click",escapeNo);
+
+/* YES CLICK */
+yesBtn.addEventListener("click",()=>{
+  proposal.style.display="none";
+  celebration.style.display="block";
+  music.play();
+  startHearts();
+  startFireworks();
+});
+
+/* HEART RAIN */
+function startHearts(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=Math.random()*2+3+"s";
+    hearts.appendChild(h);
+    setTimeout(()=>h.remove(),5000);
+  },220);
+}
+
+/* FIREWORKS */
+function startFireworks(){
+  setInterval(()=>{
+    const f=document.createElement("div");
+    f.className="firework";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*100+"vh";
+    fireworks.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+  },400);
+}
+</script>
+
+</body>
+  </html>
